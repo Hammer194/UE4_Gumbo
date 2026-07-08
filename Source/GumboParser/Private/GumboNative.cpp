@@ -15,6 +15,31 @@ FGumboNative::~FGumboNative()
 	}
 }
 
+FGumboNative::FGumboNative(FGumboNative&& Other)
+	: GumboObject(Other.GumboObject)
+{
+	Other.GumboObject = nullptr;
+}
+
+FGumboNative& FGumboNative::operator=(FGumboNative&& Other)
+{
+	if (this != &Other)
+	{
+		if (GumboObject == Other.GumboObject)
+			return *this;
+
+		// release resource
+		if (GumboObject != nullptr)
+		{
+			gumbo_destroy_output(&kGumboDefaultOptions, GumboObject);
+		}
+
+		GumboObject = Other.GumboObject;
+		Other.GumboObject = nullptr;
+	}
+	return *this;
+}
+
 void FGumboNative::Parse(const FString& data)
 {
 	if (GumboObject != nullptr)
@@ -25,7 +50,7 @@ void FGumboNative::Parse(const FString& data)
 	GumboObject = gumbo_parse(data_utf8);
 }
 
-static const GumboNode* GetNativeNodeByAttributeNameAndValue(const GumboNode* node, GumboTag tag,
+const GumboNode* FGumboNative::GetNativeNodeByAttributeNameAndValue(const GumboNode* node, GumboTag tag,
     const char* attributeName, const char* attributeValue, bool searchRecursive)
 {
 	if (node->type != GUMBO_NODE_ELEMENT) return nullptr;
@@ -64,7 +89,7 @@ static const GumboNode* GetNativeNodeByAttributeNameAndValue(const GumboNode* no
 	return nullptr;
 }
 
-static const GumboNode* GetNativeNodeByTag(const GumboNode* node, GumboTag tag, bool searchRecursive)
+const GumboNode* FGumboNative::GetNativeNodeByTag(const GumboNode* node, GumboTag tag, bool searchRecursive)
 {
 	if (node->type != GUMBO_NODE_ELEMENT) return nullptr;
 

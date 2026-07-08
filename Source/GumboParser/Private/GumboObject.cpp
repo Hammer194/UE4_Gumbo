@@ -37,7 +37,7 @@ FGumboNode UGumboObject::GetNodeByTag(E_GumboTag tag, const FGumboNode& startNod
 {
 	if(!startNode.IsValidForGumbo(this) || !IsValidNativeGumbo()) return FGumboNode{};
 	const GumboNode* firstNode = startNode.Node;
-	const GumboNode* target = GetNativeNodeByTag(firstNode, static_cast<GumboTag>(tag), searchRecursive);
+	const GumboNode* target = FGumboNative::GetNativeNodeByTag(firstNode, static_cast<GumboTag>(tag), searchRecursive);
 	return FGumboNode{ this, target };
 }
 
@@ -48,7 +48,7 @@ FGumboNode UGumboObject::GetNodeByAttributeValueAndName(E_GumboTag tag, const FS
 	const GumboNode* firstNode = startNode.Node;
 	const char* name_utf8 = TCHAR_TO_UTF8(*name);
 	const char* value_urf8 = TCHAR_TO_UTF8(*value);
-	const GumboNode* target = GetNativeNodeByAttributeNameAndValue(firstNode, static_cast<GumboTag>(tag), name_utf8,
+	const GumboNode* target = FGumboNative::GetNativeNodeByAttributeNameAndValue(firstNode, static_cast<GumboTag>(tag), name_utf8,
 		value_urf8, searchRecursive);
 	FGumboNode node{ this, target };
 	return node;
