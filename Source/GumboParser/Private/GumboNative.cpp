@@ -46,8 +46,9 @@ void FGumboNative::Parse(const FString& data)
 	{
 		gumbo_destroy_output(&kGumboDefaultOptions, GumboObject);
 	}
-	const char* data_utf8 = TCHAR_TO_UTF8(*data);
-	GumboObject = gumbo_parse(data_utf8);
+
+	FTCHARToUTF8 data_utf8(*data);
+	GumboObject = gumbo_parse(data_utf8.Get());
 }
 
 const GumboNode* FGumboNative::GetNativeNodeByAttributeNameAndValue(const GumboNode* node, GumboTag tag,
